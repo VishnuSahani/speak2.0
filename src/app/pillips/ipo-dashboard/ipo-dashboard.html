@@ -1,0 +1,15 @@
+<div class="ipo-container">
+    <div class="ipo-header">
+        <button (click)="ipoHeader = 'ipo'" [class.ipo-header-active]="ipoHeader === 'ipo'">IPO</button>
+        <button (click)="ipoHeader = 'orderbook'"
+            [class.ipo-header-active]="ipoHeader === 'orderbook'">OrderBook</button>
+    </div>
+    <div class="ipo-body">
+        <ng-container *ngIf="ipoHeader === 'ipo'; else orderbook">
+            <app-ipo-details></app-ipo-details>
+        </ng-container>
+        <ng-template #orderbook>
+            <app-ipo-orderbook></app-ipo-orderbook>
+        </ng-template>
+    </div>
+</div>

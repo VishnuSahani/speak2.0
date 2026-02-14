@@ -1,0 +1,299 @@
+<div class="order-entry-container">
+    <div class="order-entry-header">
+        <div class="back-btn" (click)="goBack()">
+            Back
+        </div>
+        <div class="exp-header-img">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT49mXHakon8p1nLshZmycfASPQFVOqC5OFWA&s"
+                alt="">
+        </div>
+        <div class="ipo-name-date">
+            <span class="ipo-name">
+                {{orderDetails.name}}
+            </span>
+            <span class="ipo-date">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M16.2474 3.33366H13.7474V2.08366C13.7474 1.97315 13.7035 1.86717 13.6254 1.78903C13.5472 1.71089 13.4412 1.66699 13.3307 1.66699C13.2202 1.66699 13.1142 1.71089 13.0361 1.78903C12.958 1.86717 12.9141 1.97315 12.9141 2.08366V3.33366H7.08073V2.08366C7.08073 1.97315 7.03683 1.86717 6.95869 1.78903C6.88055 1.71089 6.77457 1.66699 6.66406 1.66699C6.55355 1.66699 6.44757 1.71089 6.36943 1.78903C6.29129 1.86717 6.2474 1.97315 6.2474 2.08366V3.33366H3.7474C3.19506 3.33432 2.66554 3.55403 2.27499 3.94458C1.88443 4.33514 1.66472 4.86466 1.66406 5.41699V16.2503C1.66472 16.8027 1.88443 17.3322 2.27499 17.7227C2.66554 18.1133 3.19506 18.333 3.7474 18.3337H16.2474C16.7999 18.3337 17.3298 18.1142 17.7205 17.7235C18.1112 17.3328 18.3307 16.8029 18.3307 16.2503V5.41699C18.3307 4.86446 18.1112 4.33455 17.7205 3.94385C17.3298 3.55315 16.7999 3.33366 16.2474 3.33366ZM17.4974 16.2503C17.4974 16.5818 17.3657 16.8998 17.1313 17.1342C16.8969 17.3686 16.5789 17.5003 16.2474 17.5003H3.7474C3.41587 17.5003 3.09793 17.3686 2.86351 17.1342C2.62909 16.8998 2.4974 16.5818 2.4974 16.2503V9.16699H17.4974V16.2503ZM17.4974 8.33366H2.4974V5.41699C2.4974 4.72699 3.05573 4.16699 3.7474 4.16699H6.2474V5.41699C6.2474 5.5275 6.29129 5.63348 6.36943 5.71162C6.44757 5.78976 6.55355 5.83366 6.66406 5.83366C6.77457 5.83366 6.88055 5.78976 6.95869 5.71162C7.03683 5.63348 7.08073 5.5275 7.08073 5.41699V4.16699H12.9141V5.41699C12.9141 5.5275 12.958 5.63348 13.0361 5.71162C13.1142 5.78976 13.2202 5.83366 13.3307 5.83366C13.4412 5.83366 13.5472 5.78976 13.6254 5.71162C13.7035 5.63348 13.7474 5.5275 13.7474 5.41699V4.16699H16.2474C16.5789 4.16699 16.8969 4.29869 17.1313 4.53311C17.3657 4.76753 17.4974 5.08547 17.4974 5.41699V8.33366Z"
+                        fill="#002D6F" />
+                </svg>
+
+                <span>{{orderDetails.opendatetime | date:'d MMM'}}</span>
+                <span>{{orderDetails.opendatetime | date:"d MMM, y"}}</span>
+            </span>
+        </div>
+        <div class="header-right"></div>
+    </div>
+
+    <!--  -->
+    <form #bidForm="ngForm">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="order-card">
+                    <div class="bid-label">
+                        Bid 1
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Share (Lot 1)</label>
+                                <input type="text" class="form-control" [(ngModel)]="lot1" name="lot1">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Price</label>
+                                <input type="text" class="form-control" [(ngModel)]="rate1" name="rate1">
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group d-flex align-items-center">
+                                <input type="checkbox" class="form-check-input" id="maxAllowedQty"
+                                    [(ngModel)]="maxAllowedQty1" name="maxAllowedQty1">
+                                <label class="form-label-checkbox" for="maxAllowedQty">Max Allowed Qty</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group d-flex align-items-center">
+                                <input type="checkbox" class="form-check-input" id="cutOffPrice"
+                                    [(ngModel)]="cutoffflag1" name="cutoffflag1">
+                                <label class="form-label-checkbox" for="cutOffPrice">Cut Off Price</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Total Amount </label>
+                                <input type="text" class="form-control" [(ngModel)]="totalAmount1" name="totalAmount1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="order-card">
+                    <div class="bid-label">
+                        Bid 2
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Share (Lot 1)</label>
+                                <input type="text" class="form-control" [(ngModel)]="lot2" name="lot2">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Price</label>
+                                <input type="text" class="form-control" [(ngModel)]="rate2" name="rate2">
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group d-flex align-items-center">
+                                <input type="checkbox" class="form-check-input" id="maxAllowedQty2"
+                                    [(ngModel)]="maxAllowedQty2" name="maxAllowedQty2">
+                                <label class="form-label-checkbox" for="maxAllowedQty2">Max Allowed Qty</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group d-flex align-items-center">
+                                <input type="checkbox" class="form-check-input" id="cutoffflag2"
+                                    [(ngModel)]="cutoffflag2" name="cutoffflag2">
+                                <label class="form-label-checkbox" for="cutoffflag2">Cut Off Price</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Total Amount </label>
+                                <input type="text" class="form-control" [(ngModel)]="totalAmount2" name="totalAmount2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="order-card">
+                    <div class="bid-label">
+                        Bid 3
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Share (Lot 1)</label>
+                                <input type="text" class="form-control" [(ngModel)]="lot3" name="lot3">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Price</label>
+                                <input type="text" class="form-control" [(ngModel)]="rate3" name="rate3">
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group d-flex align-items-center">
+                                <input type="checkbox" class="form-check-input" id="maxAllowedQty3"
+                                    [(ngModel)]="maxAllowedQty3" name="maxAllowedQty3">
+                                <label class="form-label-checkbox" for="maxAllowedQty3">Max Allowed Qty</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group d-flex align-items-center">
+                                <input type="checkbox" class="form-check-input" id="cutoffflag3"
+                                    [(ngModel)]="cutoffflag3" name="cutoffflag3">
+                                <label class="form-label-checkbox" for="cutoffflag3">Cut Off Price</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Total Amount </label>
+                                <input type="text" class="form-control" [(ngModel)]="totalAmount3" name="totalAmount3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="my-3">
+                <div class="row">
+                    <div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <label class="form-label" for="">
+                                Apply As
+                            </label>
+                            <select class="form-select" name="applyAs" id="applyAs">
+                                <option value="Individual-HNI">
+                                    Individual-HNI
+                                </option>
+                                <option value="Institution">
+                                    Institution
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <label class="form-label" for="">UPI ID <small class="upi-example"> (Eg.
+                                    abcd@okhdfcbank)
+                                </small>
+                            </label>
+                            <div class="input-group">
+                                <input type="text" class="form-control w-70" [(ngModel)]="upiId">
+                                <select class="form-select text-upi w-30" name="upiIdName" id="upiIdName">
+                                    <option value="@abfspay">@abfspay</option>
+                                    <option value="@okaxis">@okaxis</option>
+                                    <option value="@okhdfcbank">@okhdfcbank</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="order-text">
+            Order above ₹2 lakh falls under the NIB category and cannot be modified or cancelled
+        </div>
+
+        <div class="my-4 text-center">
+            <button class="apply-btn">Apply</button>
+        </div>
+    </form>
+
+    <div class="ipo-note">
+        <h5 class="mb-3">
+            Note :
+        </h5>
+        <p>
+            1. Enter UPI ID & validate it using the “VERIFY UPI ID” button.
+
+        </p>
+
+        <p>
+            2. Once validated, click on 'Submit' to place your order. Next, check for payment approval request (for
+            blocking funds) on your chosen UPI App. Authorize the payment for successful bidding.
+        </p>
+
+        <p>
+            3. For retail applications, payment up to ₹5 Lakh can be made via UPI. For payment from ₹5 Lakh to ₹15 Lakh,
+            ASBA is mandatory
+        </p>
+        <p>
+            4. With ASBA or Application Supported by Blocked Amount, application amount is blocked in your bank account
+            to process your IPO application. To register for ASBA, login to your net banking portal and add m.Stock's DP
+            account as a beneficiary post which you can place your IPO order.
+        </p>
+        <p>
+
+            5. For non-retail applications, payment above ₹5 Lakh must be compulsorily through ASBA.
+        </p>
+
+    </div>
+
+    <!-- <form [formGroup]="bidForm">
+        <div class="row" formArrayName="bidArray">
+            <div class="col-12 col-md-6 col-lg-4" *ngFor="let bid of bidArray.controls; let i = index">
+                <div class="order-card" [formGroupName]="i">
+                    <div class="bid-label">
+                        Bid {{i+1}}
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Share (Lot 1)</label>
+                                <input type="text" class="form-control" [formControlName]="'share'">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Price</label>
+                                <input type="text" class="form-control" [formControlName]="'rate'">
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group d-flex align-items-center">
+                                <input type="checkbox" class="form-check-input" id="maxAllowedQty"
+                                    formControlName="maxAllowedQty">
+                                <label class="form-label-checkbox" for="maxAllowedQty">Max Allowed Qty</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group d-flex align-items-center">
+                                <input type="checkbox" class="form-check-input" id="cutOffPrice"
+                                    formControlName="cutoffflag">
+                                <label class="form-label-checkbox" for="cutOffPrice">Cut Off Price</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label class="form-label" for="">Total Amount </label>
+                                <input type="text" class="form-control" [formControlName]="'totalAmount'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="order-card">
+
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="order-card">
+
+                </div>
+            </div>
+        </div>
+    </form> -->
+</div>

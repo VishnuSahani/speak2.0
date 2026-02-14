@@ -1,0 +1,441 @@
+<div class="ipo-details">
+    <div class="details-header">
+        <button (click)="ipoBtnClick('ongoing')" class="ipo-btn"
+            [ngClass]="{ 'ipo-btn-active': ipoActive === 'ongoing' }">OnGoing</button>
+        <button (click)="ipoBtnClick('upcoming')" class="ipo-btn"
+            [ngClass]="{ 'ipo-btn-active': ipoActive === 'upcoming' }">Upcoming</button>
+        <button (click)="ipoBtnClick('closed')" class="ipo-btn"
+            [ngClass]="{ 'ipo-btn-active': ipoActive === 'closed' }">Closed</button>
+    </div>
+    <div class="details-body">
+        <ng-container [ngSwitch]="ipoActive">
+            <div *ngSwitchCase="'ongoing'">
+                <ng-container *ngFor="let openIpoItem of activeIpoList; let i = index">
+                    <div class="expandable-card">
+                        <div class="expandable-card-header">
+                            <div class="exp-header-img">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT49mXHakon8p1nLshZmycfASPQFVOqC5OFWA&s"
+                                    alt="">
+                            </div>
+                            <div class="ipo-name-date">
+                                <span class="ipo-name">
+                                    {{openIpoItem.name}}
+                                </span>
+                                <span class="ipo-date">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M16.2474 3.33366H13.7474V2.08366C13.7474 1.97315 13.7035 1.86717 13.6254 1.78903C13.5472 1.71089 13.4412 1.66699 13.3307 1.66699C13.2202 1.66699 13.1142 1.71089 13.0361 1.78903C12.958 1.86717 12.9141 1.97315 12.9141 2.08366V3.33366H7.08073V2.08366C7.08073 1.97315 7.03683 1.86717 6.95869 1.78903C6.88055 1.71089 6.77457 1.66699 6.66406 1.66699C6.55355 1.66699 6.44757 1.71089 6.36943 1.78903C6.29129 1.86717 6.2474 1.97315 6.2474 2.08366V3.33366H3.7474C3.19506 3.33432 2.66554 3.55403 2.27499 3.94458C1.88443 4.33514 1.66472 4.86466 1.66406 5.41699V16.2503C1.66472 16.8027 1.88443 17.3322 2.27499 17.7227C2.66554 18.1133 3.19506 18.333 3.7474 18.3337H16.2474C16.7999 18.3337 17.3298 18.1142 17.7205 17.7235C18.1112 17.3328 18.3307 16.8029 18.3307 16.2503V5.41699C18.3307 4.86446 18.1112 4.33455 17.7205 3.94385C17.3298 3.55315 16.7999 3.33366 16.2474 3.33366ZM17.4974 16.2503C17.4974 16.5818 17.3657 16.8998 17.1313 17.1342C16.8969 17.3686 16.5789 17.5003 16.2474 17.5003H3.7474C3.41587 17.5003 3.09793 17.3686 2.86351 17.1342C2.62909 16.8998 2.4974 16.5818 2.4974 16.2503V9.16699H17.4974V16.2503ZM17.4974 8.33366H2.4974V5.41699C2.4974 4.72699 3.05573 4.16699 3.7474 4.16699H6.2474V5.41699C6.2474 5.5275 6.29129 5.63348 6.36943 5.71162C6.44757 5.78976 6.55355 5.83366 6.66406 5.83366C6.77457 5.83366 6.88055 5.78976 6.95869 5.71162C7.03683 5.63348 7.08073 5.5275 7.08073 5.41699V4.16699H12.9141V5.41699C12.9141 5.5275 12.958 5.63348 13.0361 5.71162C13.1142 5.78976 13.2202 5.83366 13.3307 5.83366C13.4412 5.83366 13.5472 5.78976 13.6254 5.71162C13.7035 5.63348 13.7474 5.5275 13.7474 5.41699V4.16699H16.2474C16.5789 4.16699 16.8969 4.29869 17.1313 4.53311C17.3657 4.76753 17.4974 5.08547 17.4974 5.41699V8.33366Z"
+                                            fill="#002D6F" />
+                                    </svg>
+
+                                    <span>{{openIpoItem.opendatetime | date:'d MMM'}}</span>
+                                    <span>{{openIpoItem.opendatetime | date:"d MMM, y"}}</span>
+                                </span>
+                            </div>
+                            <div class="header-right">
+                                <button class="apply-btn" (click)="applyIPO(openIpoItem)">
+                                    Apply
+                                </button>
+
+                                <div role="button" (click)="iopExpend(i)">
+                                    <mat-icon>{{expendedIndex == i ? "keyboard_arrow_up" :
+                                        "keyboard_arrow_down"}}</mat-icon>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="expandable-card-body">
+
+                            <div class="ipo-info-container">
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Min. Investment</span>
+                                    <span class="ipo-info-value">
+                                        ₹ {{openIpoItem.minvalue | number: '1.0-0'}} /
+                                        {{openIpoItem.tradinglot | number: '1.0-0'}} Shares
+
+                                    </span>
+                                </div>
+
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Price Band</span>
+                                    <span class="ipo-info-value">
+                                        ₹ {{openIpoItem.floorprice | number: '1.0-0'}} -
+                                        ₹ {{openIpoItem.cuttoff | number: '1.0-0'}}
+                                    </span>
+                                </div>
+
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Issue Size</span>
+                                    <span class="ipo-info-value">
+                                        <!-- ₹ {{openIpoItem.minvalue}} -
+                                        ₹ {{openIpoItem.maxvalue}} -->
+                                    </span>
+                                </div>
+
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Fresh Issue</span>
+                                    <span class="ipo-info-value">
+                                        <!-- ₹ {{openIpoItem.maxvalue}} -->
+                                    </span>
+                                </div>
+
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Offer for Sale</span>
+                                    <span class="ipo-info-value">
+                                        <!-- ₹ {{openIpoItem.maxvalue}} -->
+                                    </span>
+                                </div>
+
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Listing At</span>
+                                    <span class="ipo-info-value">
+                                        {{openIpoItem.exch}}
+                                    </span>
+                                </div>
+
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Issue Type</span>
+                                    <span class="ipo-info-value">
+                                        {{openIpoItem.issuetype}}
+                                    </span>
+                                </div>
+
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Registrar</span>
+                                    <span class="ipo-info-value">
+                                        <!-- {{openIpoItem.issuetype}} -->
+                                    </span>
+                                </div>
+
+                            </div>
+                            <ng-container *ngIf="expendedIndex === i">
+                                <h4>Timeline</h4>
+                                <div class="ipoStepArea">
+                                    <div class="ipoStepAreainner">
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Open Date </h4>
+                                                    <p class="font-14"> 04 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Close Date </h4>
+                                                    <p class="font-14"> 06 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Allotment Date
+                                                    </h4>
+                                                    <p class="font-14"> 09 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Refund Date </h4>
+                                                    <p class="font-14"> 10 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Transfer to Demat
+                                                        A/c </h4>
+                                                    <p class="font-14"> 10 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Listing on
+                                                        Exchange </h4>
+                                                    <p class="font-14"> 11 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+            <div *ngSwitchCase="'upcoming'">
+                <div class="on-comming-title">
+                    Note: Your IPO pre-apply order will be placed today. However, payment request will be generated only
+                    after the IPO opens for subscription.
+                </div>
+
+                <ng-container *ngFor="let item of upcomingIpoList; let i = index">
+                    <div class="expandable-card">
+                        <div class="expandable-card-header">
+                            <div class="exp-header-img">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT49mXHakon8p1nLshZmycfASPQFVOqC5OFWA&s"
+                                    alt="">
+                            </div>
+                            <div class="ipo-name-date">
+                                <span class="ipo-name">
+                                    Wakefit Innovations Limited
+                                </span>
+                                <span class="ipo-date">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M16.2474 3.33366H13.7474V2.08366C13.7474 1.97315 13.7035 1.86717 13.6254 1.78903C13.5472 1.71089 13.4412 1.66699 13.3307 1.66699C13.2202 1.66699 13.1142 1.71089 13.0361 1.78903C12.958 1.86717 12.9141 1.97315 12.9141 2.08366V3.33366H7.08073V2.08366C7.08073 1.97315 7.03683 1.86717 6.95869 1.78903C6.88055 1.71089 6.77457 1.66699 6.66406 1.66699C6.55355 1.66699 6.44757 1.71089 6.36943 1.78903C6.29129 1.86717 6.2474 1.97315 6.2474 2.08366V3.33366H3.7474C3.19506 3.33432 2.66554 3.55403 2.27499 3.94458C1.88443 4.33514 1.66472 4.86466 1.66406 5.41699V16.2503C1.66472 16.8027 1.88443 17.3322 2.27499 17.7227C2.66554 18.1133 3.19506 18.333 3.7474 18.3337H16.2474C16.7999 18.3337 17.3298 18.1142 17.7205 17.7235C18.1112 17.3328 18.3307 16.8029 18.3307 16.2503V5.41699C18.3307 4.86446 18.1112 4.33455 17.7205 3.94385C17.3298 3.55315 16.7999 3.33366 16.2474 3.33366ZM17.4974 16.2503C17.4974 16.5818 17.3657 16.8998 17.1313 17.1342C16.8969 17.3686 16.5789 17.5003 16.2474 17.5003H3.7474C3.41587 17.5003 3.09793 17.3686 2.86351 17.1342C2.62909 16.8998 2.4974 16.5818 2.4974 16.2503V9.16699H17.4974V16.2503ZM17.4974 8.33366H2.4974V5.41699C2.4974 4.72699 3.05573 4.16699 3.7474 4.16699H6.2474V5.41699C6.2474 5.5275 6.29129 5.63348 6.36943 5.71162C6.44757 5.78976 6.55355 5.83366 6.66406 5.83366C6.77457 5.83366 6.88055 5.78976 6.95869 5.71162C7.03683 5.63348 7.08073 5.5275 7.08073 5.41699V4.16699H12.9141V5.41699C12.9141 5.5275 12.958 5.63348 13.0361 5.71162C13.1142 5.78976 13.2202 5.83366 13.3307 5.83366C13.4412 5.83366 13.5472 5.78976 13.6254 5.71162C13.7035 5.63348 13.7474 5.5275 13.7474 5.41699V4.16699H16.2474C16.5789 4.16699 16.8969 4.29869 17.1313 4.53311C17.3657 4.76753 17.4974 5.08547 17.4974 5.41699V8.33366Z"
+                                            fill="#002D6F" />
+                                    </svg>
+
+                                    08 Dec - 10 Dec 25
+                                </span>
+                            </div>
+                            <div class="header-right">
+                                <button class="apply-btn">
+                                    Pre - Apply
+                                </button>
+
+                                <div role="button" (click)="iopExpend(i)">
+                                    <mat-icon>{{expendedIndex == i ? "keyboard_arrow_up" :
+                                        "keyboard_arrow_down"}}</mat-icon>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="expandable-card-body">
+
+                            <div class="ipo-info-container">
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Min. Investment</span>
+                                    <span class="ipo-info-value">1,000 Cr</span>
+                                </div>
+
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Price Band</span>
+                                    <span class="ipo-info-value">1,000 Cr</span>
+                                </div>
+
+                            </div>
+                            <ng-container *ngIf="expendedIndex === i">
+                                <h4>Timeline</h4>
+                                <div class="ipoStepArea">
+                                    <div class="ipoStepAreainner">
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Open Date </h4>
+                                                    <p class="font-14"> 04 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Close Date </h4>
+                                                    <p class="font-14"> 06 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Allotment Date
+                                                    </h4>
+                                                    <p class="font-14"> 09 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Refund Date </h4>
+                                                    <p class="font-14"> 10 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Transfer to Demat
+                                                        A/c </h4>
+                                                    <p class="font-14"> 10 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Listing on
+                                                        Exchange </h4>
+                                                    <p class="font-14"> 11 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+            <div *ngSwitchCase="'closed'">
+                <ng-container *ngFor="let item of closedIpoList; let i = index">
+                    <div class="expandable-card">
+                        <div class="expandable-card-header">
+                            <div class="exp-header-img">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT49mXHakon8p1nLshZmycfASPQFVOqC5OFWA&s"
+                                    alt="">
+                            </div>
+                            <div class="ipo-name-date">
+                                <span class="ipo-name">
+                                    Wakefit Innovations Limited
+                                </span>
+                                <span class="ipo-date">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M16.2474 3.33366H13.7474V2.08366C13.7474 1.97315 13.7035 1.86717 13.6254 1.78903C13.5472 1.71089 13.4412 1.66699 13.3307 1.66699C13.2202 1.66699 13.1142 1.71089 13.0361 1.78903C12.958 1.86717 12.9141 1.97315 12.9141 2.08366V3.33366H7.08073V2.08366C7.08073 1.97315 7.03683 1.86717 6.95869 1.78903C6.88055 1.71089 6.77457 1.66699 6.66406 1.66699C6.55355 1.66699 6.44757 1.71089 6.36943 1.78903C6.29129 1.86717 6.2474 1.97315 6.2474 2.08366V3.33366H3.7474C3.19506 3.33432 2.66554 3.55403 2.27499 3.94458C1.88443 4.33514 1.66472 4.86466 1.66406 5.41699V16.2503C1.66472 16.8027 1.88443 17.3322 2.27499 17.7227C2.66554 18.1133 3.19506 18.333 3.7474 18.3337H16.2474C16.7999 18.3337 17.3298 18.1142 17.7205 17.7235C18.1112 17.3328 18.3307 16.8029 18.3307 16.2503V5.41699C18.3307 4.86446 18.1112 4.33455 17.7205 3.94385C17.3298 3.55315 16.7999 3.33366 16.2474 3.33366ZM17.4974 16.2503C17.4974 16.5818 17.3657 16.8998 17.1313 17.1342C16.8969 17.3686 16.5789 17.5003 16.2474 17.5003H3.7474C3.41587 17.5003 3.09793 17.3686 2.86351 17.1342C2.62909 16.8998 2.4974 16.5818 2.4974 16.2503V9.16699H17.4974V16.2503ZM17.4974 8.33366H2.4974V5.41699C2.4974 4.72699 3.05573 4.16699 3.7474 4.16699H6.2474V5.41699C6.2474 5.5275 6.29129 5.63348 6.36943 5.71162C6.44757 5.78976 6.55355 5.83366 6.66406 5.83366C6.77457 5.83366 6.88055 5.78976 6.95869 5.71162C7.03683 5.63348 7.08073 5.5275 7.08073 5.41699V4.16699H12.9141V5.41699C12.9141 5.5275 12.958 5.63348 13.0361 5.71162C13.1142 5.78976 13.2202 5.83366 13.3307 5.83366C13.4412 5.83366 13.5472 5.78976 13.6254 5.71162C13.7035 5.63348 13.7474 5.5275 13.7474 5.41699V4.16699H16.2474C16.5789 4.16699 16.8969 4.29869 17.1313 4.53311C17.3657 4.76753 17.4974 5.08547 17.4974 5.41699V8.33366Z"
+                                            fill="#002D6F" />
+                                    </svg>
+
+                                    08 Dec - 10 Dec 25
+                                </span>
+                            </div>
+                            <div class="header-right">
+                                <div role="button" (click)="iopExpend(i)">
+                                    <mat-icon>{{expendedIndex == i ? "keyboard_arrow_up" :
+                                        "keyboard_arrow_down"}}</mat-icon>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="expandable-card-body">
+
+                            <div class="ipo-info-container">
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Min. Investment</span>
+                                    <span class="ipo-info-value">1,000 Cr</span>
+                                </div>
+
+                                <div class="ipo-info-item">
+                                    <span class="ipo-info-label">Price Band</span>
+                                    <span class="ipo-info-value">1,000 Cr</span>
+                                </div>
+
+                            </div>
+                            <ng-container *ngIf="expendedIndex === i">
+                                <h4>Timeline</h4>
+                                <div class="ipoStepArea">
+                                    <div class="ipoStepAreainner">
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Open Date </h4>
+                                                    <p class="font-14"> 04 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Close Date </h4>
+                                                    <p class="font-14"> 06 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Allotment Date
+                                                    </h4>
+                                                    <p class="font-14"> 09 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock active">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Refund Date </h4>
+                                                    <p class="font-14"> 10 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Transfer to Demat
+                                                        A/c </h4>
+                                                    <p class="font-14"> 10 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ipoStepBlock">
+                                            <div class="ipoStepBlockinner">
+                                                <span class="tickCircle"></span>
+                                                <div class="ipoStepContent">
+                                                    <h4 class="font-14"> Listing on
+                                                        Exchange </h4>
+                                                    <p class="font-14"> 11 Feb 26
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </ng-container>
+    </div>
+</div>
